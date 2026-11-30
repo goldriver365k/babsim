@@ -13698,6 +13698,73 @@ var WeekendSurvey = (function () {
 })();
 </script>
 
+<!-- ===================== 아르바이트 구인 팝업 시작(자취방 팝업보다 먼저 선언 —
+     자취방 팝업이 닫힐 때 바로 이어서 띄우기 위해 window.__showJobPopup을
+     먼저 정의해 둡니다) ===================== -->
+<style>
+#job-popup-overlay{position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#FFF6E9 0%,#FCE8C9 100%);display:none;flex-direction:column;padding:28px 22px;box-sizing:border-box;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans",system-ui,sans-serif;overflow:auto}
+#job-popup-overlay.job-popup-show{display:flex}
+#job-popup-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:none;background:transparent;color:#2B1D0E;font-size:28px;line-height:1;cursor:pointer}
+#job-popup-eyebrow{margin:30px 0 10px;font-size:13px;font-weight:800;letter-spacing:2px;color:#B3791B;text-transform:uppercase}
+#job-popup-title{margin:0 0 22px;font-size:42px;font-weight:900;letter-spacing:-1px;color:#2B1D0E;line-height:1.1}
+#job-popup-list{margin:0 0 26px;padding-top:14px;border-top:1px solid rgba(43,29,14,.15)}
+#job-popup-list p{margin:0;padding:12px 0;font-size:22px;font-weight:700;line-height:1.4;color:#2B1D0E}
+#job-popup-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding:16px 20px;border-radius:999px;background:#FEE500;color:#3C1E1E;text-decoration:none;font-size:17px;font-weight:800}
+#job-popup-cta svg{width:22px;height:22px;flex-shrink:0}
+#job-popup-cta-right{display:flex;align-items:center;gap:8px}
+#job-popup-cta-right em{font-style:normal;font-size:18px}
+#job-popup-btns{display:flex;gap:8px;margin-top:14px}
+#job-popup-btns button{flex:1;min-height:50px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+#job-popup-today{background:transparent;border:1px solid rgba(43,29,14,.2);color:#8A5A14}
+#job-popup-ok{background:#2B1D0E;border:none;color:#fff}
+</style>
+
+<div id="job-popup-overlay" role="dialog" aria-modal="true" aria-label="Part-Time Job Opening">
+  <button id="job-popup-close" type="button" aria-label="Close">&times;</button>
+  <p id="job-popup-eyebrow">JOB OPENING</p>
+  <h2 id="job-popup-title">We're Hiring</h2>
+  <div id="job-popup-list">
+    <p lang="en">Good with social media (Facebook, Instagram, etc.)? Any nationality welcome!</p>
+    <p lang="zh">擅长社交媒体吗？（Facebook、Instagram 等）不限国籍！</p>
+    <p lang="vi">Giỏi mạng xã hội? (Facebook, Instagram, v.v.) Không phân biệt quốc tịch!</p>
+  </div>
+  <a id="job-popup-cta" href="https://open.kakao.com/o/sxJlUwMi" target="_blank" rel="noopener noreferrer">
+    <span>Chat on KakaoTalk</span>
+    <span id="job-popup-cta-right">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.76 1.78 5.2 4.47 6.63-.2.73-.72 2.64-.83 3.05 0 0-.02.15.08.2.1.06.21.02.21.02.28-.04 3.2-2.1 3.73-2.47.75.11 1.53.17 2.34.17 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>
+      <em>&rarr;</em>
+    </span>
+  </a>
+  <div id="job-popup-btns">
+    <button id="job-popup-today" type="button">Don't show again today</button>
+    <button id="job-popup-ok" type="button">Close</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY = "job_popup_hide_until";
+  var d = new Date(), today = d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+  var o = document.getElementById("job-popup-overlay");
+  function eligible(){
+    try { return localStorage.getItem(KEY) !== today; } catch(e) { return true; }
+  }
+  function close(){ o.classList.remove("job-popup-show"); }
+  document.getElementById("job-popup-ok").onclick = close;
+  document.getElementById("job-popup-close").onclick = close;
+  document.getElementById("job-popup-today").onclick = function(){
+    try { localStorage.setItem(KEY, today); } catch(e) {}
+    close();
+  };
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+  window.__showJobPopup = function(){
+    if (!eligible()) return;
+    o.classList.add("job-popup-show");
+  };
+})();
+</script>
+<!-- ===================== 아르바이트 구인 팝업 끝 ===================== -->
+
 <!-- ===================== 자취방(룸) 문자 안내 팝업 시작 ===================== -->
 <style>
 #room-popup-overlay{position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#EAF3FB 0%,#D3E8F7 100%);display:none;flex-direction:column;padding:28px 22px;box-sizing:border-box;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans",system-ui,sans-serif;overflow:auto}
@@ -13764,9 +13831,10 @@ var WeekendSurvey = (function () {
 (function(){
   var KEY = "room_text_popup_hide_until";
   var d = new Date(), today = d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
-  try { if (localStorage.getItem(KEY) === today) return; } catch(e) {}
+  function showNext(){ if (window.__showJobPopup) window.__showJobPopup(); }
+  try { if (localStorage.getItem(KEY) === today) { showNext(); return; } } catch(e) {}
   var o = document.getElementById("room-popup-overlay");
-  function close(){ o.classList.remove("room-popup-show"); }
+  function close(){ o.classList.remove("room-popup-show"); showNext(); }
   document.getElementById("room-popup-ok").onclick = close;
   document.getElementById("room-popup-close").onclick = close;
   document.getElementById("room-popup-today").onclick = function(){
