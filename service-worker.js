@@ -19,7 +19,7 @@
    activate 단계에서 예전 캐시를 전부 지우고 새로 시작합니다.
    ========================================================================== */
 
-var CACHE_VERSION = "v1";
+var CACHE_VERSION = "v2";
 var STATIC_CACHE = "moingwan-static-" + CACHE_VERSION;
 var PAGE_CACHE = "moingwan-pages-" + CACHE_VERSION;
 var CURRENT_CACHES = [STATIC_CACHE, PAGE_CACHE];
