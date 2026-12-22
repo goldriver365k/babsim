@@ -7,18 +7,18 @@
 (function () {
   "use strict";
 
-  var STORE_ORDER = ["bapsim", "mangwon", "hururuk"];
+  var STORE_ORDER = ["bapsim", "mangwon", "hururuk", "bobae"];
   var LANG_KEY = "foodhall_lang";
   var SUPPORTED_LANGS = ["ko", "zh", "vi", "en", "mn", "bn", "my"];
 
   // 세부페이지 디자인 통일(비용 최소화) — 홈 카드 eyebrow와 동일한 고정
   // 영문 라벨(번역하지 않음, 기존 정책 재사용)을 매장 타이틀 밴드에도 씀.
-  var STORE_EYEBROW = { bapsim: "BABSIM", mangwon: "MANGWONHABAP", hururuk: "HURURUK CHAPCHAP" };
+  var STORE_EYEBROW = { bapsim: "BABSIM", mangwon: "MANGWONHABAP", hururuk: "HURURUK CHAPCHAP", bobae: "BOBAE BANJEOM" };
 
   var state = {
     store: "bapsim",
     bapsimView: "breakfast",
-    groupByStore: { bapsim: 1, mangwon: 1, hururuk: 1 },
+    groupByStore: { bapsim: 1, mangwon: 1, hururuk: 1, bobae: 1 },
     lang: "ko",
     view: "home" // "home"(모바일 UI 개선 4단계: 새 홈 화면) | "store"(기존 매장 화면)
   };
@@ -578,6 +578,7 @@
     if (els.homeCardBapsimLoc) els.homeCardBapsimLoc.textContent = (moinPrefix[state.lang] || moinPrefix.ko) + UI_TEXT.storeNames.bapsim.floor[state.lang];
     if (els.homeCardMangwonLoc) els.homeCardMangwonLoc.textContent = (moinPrefix[state.lang] || moinPrefix.ko) + UI_TEXT.storeNames.mangwon.floor[state.lang];
     if (els.homeCardHururukLoc) els.homeCardHururukLoc.textContent = (moinPrefix[state.lang] || moinPrefix.ko) + UI_TEXT.storeNames.hururuk.floor[state.lang];
+    if (els.homeCardBobaeLoc) els.homeCardBobaeLoc.textContent = (moinPrefix[state.lang] || moinPrefix.ko) + UI_TEXT.storeNames.bobae.floor[state.lang];
     // 홈 MZ LEGO 보드 — 새로 추가된 블록 3개(EVENT/나의 고향 이야기/친구
     // 만들기)도 기존 데이터(UI_TEXT/COMMUNITY_CATEGORIES)를 그대로 재사용.
     if (els.homeLegoEventLabel) els.homeLegoEventLabel.textContent = UI_TEXT.homeEventLabel[state.lang];
@@ -1170,6 +1171,7 @@
     els.homeCardBapsimLoc = qs("homeCardBapsimLoc");
     els.homeCardMangwonLoc = qs("homeCardMangwonLoc");
     els.homeCardHururukLoc = qs("homeCardHururukLoc");
+    els.homeCardBobaeLoc = qs("homeCardBobaeLoc");
     // 홈 MZ LEGO 보드(리뉴얼 1단계) — 기존에 없던 블록 3개(EVENT/나의 고향
     // 이야기/친구 만들기/사장님에게 말하기)만 새로 연결합니다. 나머지
     // 블록(천원의 아침밥/방 구하기/밥심/후루룩찹찹/만권화밥/한국어 공부)은

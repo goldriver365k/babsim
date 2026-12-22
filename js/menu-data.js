@@ -606,6 +606,176 @@ const MENU_DATA = [
     image: null,
     name: { ko: "직화간장불백+100g쌀국수", en: "Flame-Grilled Soy Bulbaek + 100g Pho", zh: "直火酱油不百+100g米粉", vi: "Bulbaek sốt tương nướng lửa + Phở 100g", mn: "Нүүрсэн дээр шарсан соёвын булбэг + 100г будааны гоймон", bn: "ফ্লেম-গ্রিলড সয় বুলবেক + ১০০গ্রাম ফো", my: "မီးတိုက်ကင်စွယ်ဆော့စ်ဘူဘိတ် + ဖို့ ၁၀၀ ဂရမ်" },
     price: 10500, soldOut: false, needsReview: false
+  },
+
+  /* ------------------------- 보배반점 2층(2026-12-22 지시) ------------------------- */
+  {
+    id: "bobae-usamgyeop-200-jjamppong",
+    store: "bobae", group: 1, order: 1,
+    image: null,
+    name: { ko: "우삼겹200짬뽕", en: "Beef Brisket 200g Jjamppong", zh: "牛五花200g什锦汤面", vi: "Jjamppong ba chỉ bò 200g", mn: "Үхрийн цээжин мах 200г жамппон", bn: "গরুর ব্রিসকেট ২০০গ্রাম জ্জামপ্পং", my: "နွားရင်ညွတ်သား ၂၀၀ဂရမ် ဂျမ်ပေါင်" },
+    price: 9900, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-usamgyeop-200-haemul-jjamppong",
+    store: "bobae", group: 1, order: 2,
+    image: null,
+    name: { ko: "우삼겹200해물짬뽕", en: "Beef Brisket & Seafood 200g Jjamppong", zh: "牛五花海鲜200g什锦汤面", vi: "Jjamppong ba chỉ bò & hải sản 200g", mn: "Үхрийн цээжин мах, далайн хүнс 200г жамппон", bn: "গরুর ব্রিসকেট ও সামুদ্রিক খাবার ২০০গ্রাম জ্জামপ্পং", my: "နွားရင်ညွတ်သား၊ ပင်လယ်စာ ၂၀၀ဂရမ် ဂျမ်ပေါင်" },
+    price: 12900, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-meat-loaded-haemul-jjamppong",
+    store: "bobae", group: 1, order: 3,
+    image: null,
+    name: { ko: "고기듬뿍해물짬뽕", en: "Meat & Seafood Jjamppong", zh: "肉多海鲜什锦汤面", vi: "Jjamppong nhiều thịt & hải sản", mn: "Мах, далайн хүнс ихтэй жамппон", bn: "প্রচুর মাংস ও সামুদ্রিক খাবারের জ্জামপ্পং", my: "အသားနဲ့ ပင်လယ်စာအများကြီးပါတဲ့ ဂျမ်ပေါင်" },
+    price: 10900, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-haemul-jjamppong",
+    store: "bobae", group: 1, order: 4,
+    image: null,
+    name: { ko: "해물짬뽕", en: "Seafood Jjamppong", zh: "海鲜什锦汤面", vi: "Jjamppong hải sản", mn: "Далайн хүнсний жамппон", bn: "সামুদ্রিক খাবারের জ্জামপ্পং", my: "ပင်လယ်စာ ဂျမ်ပေါင်" },
+    price: 8900, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-gogi-gadeuk-jjamppong",
+    store: "bobae", group: 1, order: 5,
+    image: null,
+    name: { ko: "고기가득짬뽕", en: "Meat-Packed Jjamppong", zh: "满满肉什锦汤面", vi: "Jjamppong đầy thịt", mn: "Махаар дүүрэн жамппон", bn: "মাংসে ভরা জ্জামপ্পং", my: "အသားအပြည့်ဂျမ်ပေါင်" },
+    price: 8900, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-curry-cream-jjamppong",
+    store: "bobae", group: 1, order: 6,
+    image: null,
+    name: { ko: "카레크림짬뽕", en: "Curry Cream Jjamppong", zh: "咖喱奶油什锦汤面", vi: "Jjamppong kem cà ri", mn: "Карри-каймтай жамппон", bn: "কারি ক্রিম জ্জামপ্পং", my: "ကရီးမ်နှင့် ဒိန်ချဉ်ဂျမ်ပေါင်" },
+    price: 11900, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-cream-jjamppong",
+    store: "bobae", group: 1, order: 7,
+    image: null,
+    name: { ko: "크림짬뽕", en: "Cream Jjamppong", zh: "奶油什锦汤面", vi: "Jjamppong kem", mn: "Каймтай жамппон", bn: "ক্রিম জ্জামপ্পং", my: "ဒိန်ချဉ်ဂျမ်ပေါင်" },
+    price: 11900, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-shrimp-fried-rice",
+    store: "bobae", group: 1, order: 8,
+    image: null,
+    name: { ko: "새우볶음밥", en: "Shrimp Fried Rice", zh: "虾仁炒饭", vi: "Cơm chiên tôm", mn: "Сам хорхойтой шарсан будаа", bn: "চিংড়ি ফ্রাইড রাইস", my: "ပုစွန်ကြော်ထမင်းကြော်" },
+    price: 8900, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-pork-belly-fried-rice",
+    store: "bobae", group: 1, order: 9,
+    image: null,
+    name: { ko: "삼겹볶음밥", en: "Pork Belly Fried Rice", zh: "五花肉炒饭", vi: "Cơm chiên ba chỉ", mn: "Гахайн цээжин махтай шарсан будаа", bn: "পর্ক বেলি ফ্রাইড রাইস", my: "ဝက်ဘေကွန်း ထမင်းကြော်" },
+    price: 9500, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-fried-rice",
+    store: "bobae", group: 1, order: 10,
+    image: null,
+    name: { ko: "볶음밥", en: "Fried Rice", zh: "炒饭", vi: "Cơm chiên", mn: "Шарсан будаа", bn: "ফ্রাইড রাইস", my: "ထမင်းကြော်" },
+    price: 7900, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-jjamppong",
+    store: "bobae", group: 1, order: 11,
+    image: null,
+    name: { ko: "보배짬뽕", en: "Bobae Jjamppong", zh: "宝贝什锦汤面", vi: "Jjamppong Bobae", mn: "Бобэ жамппон", bn: "বোবে জ্জামপ্পং", my: "ဘိုဘေ ဂျမ်ပေါင်" },
+    price: 7900, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-shrimp-chili-jjamppong",
+    store: "bobae", group: 1, order: 12,
+    image: null,
+    name: { ko: "새우고추짬뽕", en: "Shrimp & Chili Jjamppong", zh: "虾仁辣椒什锦汤面", vi: "Jjamppong tôm ớt", mn: "Сам хорхой, чилитэй жамппон", bn: "চিংড়ি ও মরিচ জ্জামপ্পং", my: "ပုစွန်နှင့် ငရုတ်သီးဂျမ်ပေါင်" },
+    price: 9900, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-sujebi-jjamppong",
+    store: "bobae", group: 1, order: 13,
+    image: null,
+    name: { ko: "수제비짬뽕", en: "Hand-Torn Noodle Jjamppong", zh: "手擀面疙瘩什锦汤", vi: "Jjamppong sợi bột mì vo tay", mn: "Гараар хийсэн гурилан зуйлтай жамппон", bn: "হাতে-ছেঁড়া নুডলস জ্জামপ্পং", my: "လက်ဆွဲခေါက်ဆွဲ ဂျမ်ပေါင်" },
+    price: 8300, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-sundubu-jjamppong-bap",
+    store: "bobae", group: 1, order: 14,
+    image: null,
+    name: { ko: "순두부짬뽕밥", en: "Soft Tofu Jjamppong Rice", zh: "嫩豆腐什锦汤拌饭", vi: "Cơm đậu phụ non kiểu Jjamppong", mn: "Зөөлөн тофутой жамппон будаа", bn: "নরম টোফু জ্জামপ্পং ভাত", my: "တို့ဖူးနုနှင့် ဂျမ်ပေါင်ထမင်း" },
+    price: 10500, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-jjajangmyeon",
+    store: "bobae", group: 1, order: 15,
+    image: null,
+    name: { ko: "보배짜장면", en: "Bobae Jjajangmyeon", zh: "宝贝炸酱面", vi: "Jjajangmyeon Bobae", mn: "Бобэ жажаньмён", bn: "বোবে জ্জাজাংমিয়ন", my: "ဘိုဘေ ဂျာဂျန်မြန်" },
+    price: 6500, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-shrimp-chili-jjajangmyeon",
+    store: "bobae", group: 1, order: 16,
+    image: null,
+    name: { ko: "새우고추짜장면", en: "Shrimp & Chili Jjajangmyeon", zh: "虾仁辣椒炸酱面", vi: "Jjajangmyeon tôm ớt", mn: "Сам хорхой, чилитэй жажаньмён", bn: "চিংড়ি ও মরিচ জ্জাজাংমিয়ন", my: "ပုစွန်နှင့် ငရုတ်သီးဂျာဂျန်မြန်" },
+    price: 8000, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-tangsuyuk",
+    store: "bobae", group: 1, order: 17,
+    image: null,
+    name: { ko: "탕수육", en: "Sweet and Sour Pork", zh: "糖醋肉", vi: "Thịt heo chua ngọt", mn: "Гахайн чихэрлэг хүчиллэг мах", bn: "মিষ্টি ও টক শুয়োরের মাংস", my: "ချိုချဉ်ဝက်သား" },
+    price: 13500, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-gun-mandu-4pcs",
+    store: "bobae", group: 1, order: 18,
+    image: null,
+    name: { ko: "군만두 4pcs", en: "Fried Dumplings (4pcs)", zh: "煎饺(4个)", vi: "Há cảo chiên (4 cái)", mn: "Шарсан бууз (4ш)", bn: "ভাজা ডাম্পলিং (৪টি)", my: "ကြော်ကြော်ကုလားထိုင် (၄ လုံး)" },
+    price: 3500, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-yeonyu-kkotppang-2pcs",
+    store: "bobae", group: 1, order: 19,
+    image: null,
+    name: { ko: "연유꽃빵2PCS", en: "Condensed Milk Flower Bread (2pcs)", zh: "炼乳花卷(2个)", vi: "Bánh hoa sữa đặc (2 cái)", mn: "Хандмал сүүтэй цэцэг хийгдсэн гурил (2ш)", bn: "কনডেন্সড মিল্ক ফ্লাওয়ার ব্রেড (২টি)", my: "နွားနို့ပျော့ပန်းမုန့် (၂ လုံး)" },
+    price: 2500, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-jjajang-tangsuyuk-set",
+    store: "bobae", group: 1, order: 20,
+    image: null,
+    name: { ko: "보배짜장&탕수육(6p)&설탕꽃빵(1p)", en: "Bobae Jjajangmyeon & Sweet and Sour Pork (6p) & Sugar Flower Bread (1p)", zh: "宝贝炸酱面&糖醋肉(6件)&糖花卷(1个)", vi: "Jjajangmyeon Bobae & Thịt chua ngọt (6 miếng) & Bánh hoa đường (1 cái)", mn: "Бобэ жажаньмён & чихэрлэг хүчиллэг мах(6ш) & чихэрт цэцэг гурил(1ш)", bn: "বোবে জ্জাজাংমিয়ন ও মিষ্টি-টক শুয়োরের মাংস (৬পিস) ও চিনি ফ্লাওয়ার ব্রেড (১টি)", my: "ဘိုဘေဂျာဂျန်မြန် & ချိုချဉ်ဝက်သား(၆)& သကြားပန်းမုန့်(၁)" },
+    price: 12900, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-jjajang-mandu-set",
+    store: "bobae", group: 1, order: 21,
+    image: null,
+    name: { ko: "보배짜장&군만두(3p)&설탕꽃빵(1p)", en: "Bobae Jjajangmyeon & Fried Dumplings (3p) & Sugar Flower Bread (1p)", zh: "宝贝炸酱面&煎饺(3个)&糖花卷(1个)", vi: "Jjajangmyeon Bobae & Há cảo chiên (3 cái) & Bánh hoa đường (1 cái)", mn: "Бобэ жажаньмён & шарсан бууз(3ш) & чихэрт цэцэг гурил(1ш)", bn: "বোবে জ্জাজাংমিয়ন ও ভাজা ডাম্পলিং (৩টি) ও চিনি ফ্লাওয়ার ব্রেড (১টি)", my: "ဘိုဘေဂျာဂျန်မြန် & ကြော်ကြော်ကုလားထိုင်(၃)& သကြားပန်းမုန့်(၁)" },
+    price: 9500, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-jjamppong-tangsuyuk-set",
+    store: "bobae", group: 1, order: 22,
+    image: null,
+    name: { ko: "보배짬뽕&탕수육(6p)&설탕꽃빵(1p)", en: "Bobae Jjamppong & Sweet and Sour Pork (6p) & Sugar Flower Bread (1p)", zh: "宝贝什锦汤面&糖醋肉(6件)&糖花卷(1个)", vi: "Jjamppong Bobae & Thịt chua ngọt (6 miếng) & Bánh hoa đường (1 cái)", mn: "Бобэ жамппон & чихэрлэг хүчиллэг мах(6ш) & чихэрт цэцэг гурил(1ш)", bn: "বোবে জ্জামপ্পং ও মিষ্টি-টক শুয়োরের মাংস (৬পিস) ও চিনি ফ্লাওয়ার ব্রেড (১টি)", my: "ဘိုဘေဂျမ်ပေါင် & ချိုချဉ်ဝက်သား(၆)& သကြားပန်းမုန့်(၁)" },
+    price: 14400, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-jjamppong-mandu-set",
+    store: "bobae", group: 1, order: 23,
+    image: null,
+    name: { ko: "보배짬뽕&군만두(3p)&설탕꽃빵(1p)", en: "Bobae Jjamppong & Fried Dumplings (3p) & Sugar Flower Bread (1p)", zh: "宝贝什锦汤面&煎饺(3个)&糖花卷(1个)", vi: "Jjamppong Bobae & Há cảo chiên (3 cái) & Bánh hoa đường (1 cái)", mn: "Бобэ жамппон & шарсан бууз(3ш) & чихэрт цэцэг гурил(1ш)", bn: "বোবে জ্জামপ্পং ও ভাজা ডাম্পলিং (৩টি) ও চিনি ফ্লাওয়ার ব্রেড (১টি)", my: "ဘိုဘေဂျမ်ပေါင် & ကြော်ကြော်ကုလားထိုင်(၃)& သကြားပန်းမုန့်(၁)" },
+    price: 11400, soldOut: false, needsReview: false
+  },
+  {
+    id: "bobae-jjajang-fried-egg-set",
+    store: "bobae", group: 1, order: 24,
+    image: null,
+    name: { ko: "보배짜장&계란후라이(1p)&설탕꽃빵(2p)", en: "Bobae Jjajangmyeon & Fried Egg (1p) & Sugar Flower Bread (2p)", zh: "宝贝炸酱面&煎蛋(1个)&糖花卷(2个)", vi: "Jjajangmyeon Bobae & Trứng chiên (1 cái) & Bánh hoa đường (2 cái)", mn: "Бобэ жажаньмён & шарсан өндөг(1ш) & чихэрт цэцэг гурил(2ш)", bn: "বোবে জ্জাজাংমিয়ন ও ভাজা ডিম (১টি) ও চিনি ফ্লাওয়ার ব্রেড (২টি)", my: "ဘိုဘေဂျာဂျန်မြန် & ကြက်ဥကြော်(၁)& သကြားပန်းမုန့်(၂)" },
+    price: 8400, soldOut: false, needsReview: false
   }
 ];
 
