@@ -1,5 +1,5 @@
 /* ==========================================================================
-   babsim.store 홈 이벤트 팝업 — 후루룩찹찹 "치즈불닭" 홍보 영상 +
+   babsim.store 홈 이벤트 팝업 — 밥심 "천원의 아침밥 재개" 홍보 영상 +
    "점심 영업 안내"(기간 한정)
    (js/hometown-popup.js)
    - 관리자 등록 팝업(js/site-popup.js)과 같은 방식(.modal-overlay/.modal,
@@ -32,6 +32,14 @@
      기존 중단·재개 이력과 같은 방식) 필요시 바로 되살릴 수 있게
      합니다. 홈 히어로 영역(HERO_MENU_PROMO)은 이 지시와 무관해 그대로
      둡니다.
+   - 2026-12-27 지시 — 2027년 1월 4일 천원의 아침밥 재개를 알리는 새
+     홍보 영상을 받아 images/bapsim/breakfast-return-jan4.mp4로
+     추가하고(웹 재생에 맞춰 폭 640px·오디오 제거로 재인코딩),
+     POPUP_SUSPENDED를 다시 꺼서(false) 노출을 재개합니다. 이번 영상은
+     밥심(아침밥) 안내라 CTA 함수명도 goToHururuk → goToBapsim으로
+     바꾸고 store 이동 대상도 "bapsim"으로 바꿨습니다(영상 자체에
+     날짜·장소·시간이 이미 들어있어 그대로 보이고, 짧은 설명 한 줄만
+     번역).
    - 일반 관리자 팝업(SitePopup) → 이 팝업 → 천원의 아침밥 평가 팝업 순서로
      app.js가 순차 호출해 동시에 겹치지 않습니다(app.js의 체인에서 호출되는
      한 단계만 이 파일이 담당).
@@ -46,7 +54,8 @@ var HometownPopup = (function () {
 
   // 2026-10-06 지시로 중단했다가, 2026-10-21 지시로 재개, 2026-11-03
   // 지시로 영상만 치즈불닭으로 교체. 2026-11-09 지시로 다시 중단.
-  var POPUP_SUSPENDED = true;
+  // 2026-12-27 지시로 영상을 천원의 아침밥 재개 안내로 교체하고 재개.
+  var POPUP_SUSPENDED = false;
 
   function todayKey() {
     var d = new Date();
@@ -82,8 +91,8 @@ var HometownPopup = (function () {
 
   // 홈 서비스 카드/헤더 매장 탭이 쓰는 기존 매장 이동 함수(js/app.js
   // goToStore)를 그대로 재사용합니다 — 새 라우팅/URL을 만들지 않습니다.
-  function goToHururuk() {
-    if (typeof window.goToStore === "function") window.goToStore("hururuk");
+  function goToBapsim() {
+    if (typeof window.goToStore === "function") window.goToStore("bapsim");
   }
 
   function el(tag, className, text) {
@@ -111,7 +120,7 @@ var HometownPopup = (function () {
       markDismissedThisSession();
       overlay.remove();
       if (onClosed) onClosed();
-      goToHururuk();
+      goToBapsim();
     }
 
     var closeBtn = document.createElement("button");
@@ -122,16 +131,17 @@ var HometownPopup = (function () {
     closeBtn.addEventListener("click", closeNow);
     modal.appendChild(closeBtn);
 
-    // 치즈불닭 홍보 영상(2026-11-03 지시) — ①영상 ②매장 배지 ③메뉴명
-    // ④짧은 설명 순서. 영상 자체에 "치즈불닭"(4개 언어 표기)/HALAL
-    // 배지/"모인관 2F" 문구가 이미 들어있어 그대로 보이고, 매장 배지(영문
-    // 고정)와 짧은 설명만 번역해 아래에 덧붙입니다. 메뉴명은 다른
-    // 브랜드/메뉴명과 같이 언어와 무관하게 원문(한국어) 그대로 고정합니다.
+    // 천원의 아침밥 재개 홍보 영상(2026-12-27 지시) — ①영상 ②매장 배지
+    // ③메뉴명 ④짧은 설명 순서. 영상 자체에 "2027년 1월 4일"/"모인관 1층
+    // 밥심"/"8시부터 9시 30분까지" 문구가 이미 들어있어 그대로 보이고,
+    // 매장 배지(영문 고정)와 짧은 설명만 번역해 아래에 덧붙입니다.
+    // 메뉴명은 다른 브랜드/메뉴명과 같이 언어와 무관하게 원문(한국어)
+    // 그대로 고정합니다.
     var poster = el("div", "hometown-popup-poster");
 
     var video = document.createElement("video");
     video.className = "hometown-popup-image";
-    video.src = "images/hururuk/cheese-buldak.mp4";
+    video.src = "images/bapsim/breakfast-return-jan4.mp4";
     video.autoplay = true;
     video.muted = true;
     video.loop = true;
@@ -139,13 +149,13 @@ var HometownPopup = (function () {
     video.setAttribute("playsinline", ""); // 구형 iOS 사파리 대응
     poster.appendChild(video);
 
-    poster.appendChild(el("p", "hometown-popup-eyebrow", "HURURUK CHAPCHAP"));
+    poster.appendChild(el("p", "hometown-popup-eyebrow", "BABSIM"));
 
     var titleBlock = el("div", "hometown-popup-title-block");
-    titleBlock.appendChild(el("p", "hometown-popup-title-main", "치즈불닭"));
+    titleBlock.appendChild(el("p", "hometown-popup-title-main", "천원의 아침밥"));
     poster.appendChild(titleBlock);
 
-    poster.appendChild(el("p", "hometown-popup-tagline", t("cheeseBuldakTagline")));
+    poster.appendChild(el("p", "hometown-popup-tagline", t("breakfastReturnTagline")));
 
     modal.appendChild(poster);
 
@@ -201,7 +211,7 @@ var HometownPopup = (function () {
       markDismissedThisSession();
       overlay.remove();
       if (onClosed) onClosed();
-      goToHururuk();
+      goToBapsim();
     }
 
     var closeBtn = document.createElement("button");
