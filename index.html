@@ -14072,89 +14072,13 @@ var WeekendSurvey = (function () {
     o.classList.add("room-popup-show");
     document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
   };
+  // 2026-12-27 지시 — 아침밥 긴급공지 팝업 삭제로 체인의 맨 앞 단계가
+  // 비어, 이 팝업이 직접 자기 자신을 띄웁니다(기존에는 긴급공지
+  // 팝업이 닫힐 때 이 함수를 호출해 줬습니다).
+  window.__showRoomPopup();
 })();
 </script>
 <!-- ===================== 자취방(룸) 문자 안내 팝업 끝 ===================== -->
-
-<!-- ===================== 천원의 아침밥 긴급공지 팝업 시작(2026-12-13
-     작업지시서 — 체인의 맨 앞 단계. 닫히면 자취방 팝업(window.__showRoomPopup)
-     으로 이어집니다. 언어별 바로가기 버튼을 누르면 체인을 이어가지 않고
-     바로 위 긴급공지 영역으로 이동합니다) ===================== -->
-<style>
-#urgent-popup-overlay{position:fixed;inset:0;z-index:99999;background:rgba(15,23,32,.55);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans",system-ui,sans-serif}
-#urgent-popup-overlay.urgent-popup-show{display:flex}
-#urgent-popup-box{position:relative;width:100%;max-width:400px;max-height:100%;overflow:auto;background:#fff;border-radius:20px;padding:26px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
-#urgent-popup-close{position:absolute;top:10px;right:10px;width:40px;height:40px;border:none;background:transparent;color:#1f2328;font-size:24px;line-height:1;cursor:pointer}
-#urgent-popup-list{margin-top:6px}
-.urgent-popup-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid rgba(31,35,40,.1)}
-.urgent-popup-row:last-child{border-bottom:none}
-.urgent-popup-row-title{font-size:16px;font-weight:800;color:#D62B2B;line-height:1.35}
-.urgent-popup-row-btn{flex-shrink:0;padding:10px 16px;border-radius:999px;border:none;background:#D62B2B;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
-#urgent-popup-today{display:block;width:100%;margin-top:16px;min-height:46px;border-radius:14px;background:transparent;border:1px solid rgba(31,35,40,.2);color:#55707F;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
-</style>
-
-<div id="urgent-popup-overlay" role="dialog" aria-modal="true" aria-label="천원의 아침밥 긴급공지">
-  <div id="urgent-popup-box">
-    <button id="urgent-popup-close" type="button" aria-label="닫기 Close">&times;</button>
-    <div id="urgent-popup-list">
-      <div class="urgent-popup-row">
-        <span class="urgent-popup-row-title" lang="ko">1,000원의 아침밥 긴급공지</span>
-        <button type="button" class="urgent-popup-row-btn" data-notice-lang="ko">바로가기</button>
-      </div>
-      <div class="urgent-popup-row">
-        <span class="urgent-popup-row-title" lang="en">1,000 Won Breakfast &ndash; Urgent Notice</span>
-        <button type="button" class="urgent-popup-row-btn" data-notice-lang="en">View Notice</button>
-      </div>
-      <div class="urgent-popup-row">
-        <span class="urgent-popup-row-title" lang="zh">1,000韩元早餐紧急通知</span>
-        <button type="button" class="urgent-popup-row-btn" data-notice-lang="zh">查看通知</button>
-      </div>
-      <div class="urgent-popup-row">
-        <span class="urgent-popup-row-title" lang="vi">Thông báo khẩn về bữa sáng 1.000 won</span>
-        <button type="button" class="urgent-popup-row-btn" data-notice-lang="vi">Xem thông báo</button>
-      </div>
-      <div class="urgent-popup-row">
-        <span class="urgent-popup-row-title" lang="hi">1,000 वॉन के नाश्ते की तत्काल सूचना</span>
-        <button type="button" class="urgent-popup-row-btn" data-notice-lang="hi">सूचना देखें</button>
-      </div>
-    </div>
-    <button id="urgent-popup-today" type="button">오늘 하루 보지 않기</button>
-  </div>
-</div>
-
-<script>
-(function(){
-  var NOTICE_ACTIVE_UNTIL = "2027-01-04T23:59:59+09:00";
-  var KEY = "urgent_notice_popup_hide_until";
-  function showNext(){ if (window.__showRoomPopup) window.__showRoomPopup(); }
-  if (Date.now() > new Date(NOTICE_ACTIVE_UNTIL).getTime()) { showNext(); }
-  else {
-    var d = new Date(), today = d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
-    var alreadyHidden = false;
-    try { alreadyHidden = localStorage.getItem(KEY) === today; } catch(e) {}
-    if (alreadyHidden) {
-      showNext();
-    } else {
-      var o = document.getElementById("urgent-popup-overlay");
-      function close(){ o.classList.remove("urgent-popup-show"); showNext(); }
-      document.getElementById("urgent-popup-close").onclick = close;
-      document.getElementById("urgent-popup-today").onclick = function(){
-        try { localStorage.setItem(KEY, today); } catch(e) {}
-        close();
-      };
-      Array.prototype.forEach.call(document.querySelectorAll(".urgent-popup-row-btn"), function (btn) {
-        btn.addEventListener("click", function () {
-          o.classList.remove("urgent-popup-show"); // 체인으로 넘어가지 않고 바로 공지로 이동
-          if (window.__selectUrgentNotice) window.__selectUrgentNotice(btn.dataset.noticeLang);
-        });
-      });
-      o.classList.add("urgent-popup-show");
-      document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
-    }
-  }
-})();
-</script>
-<!-- ===================== 천원의 아침밥 긴급공지 팝업 끝 ===================== -->
 
 </body>
 </html>
