@@ -449,17 +449,17 @@
   // 팝업 데이터(title/linkUrl).
   var homeHeroPopup;
 
-  // 현재 실제 진행 중인 신메뉴 홍보 — js/hometown-popup.js가 이미 쓰고
-  // 있는 것과 같은 내용(고추장버터/화산불백, 후루룩찹찹 이동)을 그대로
-  // 재사용합니다(새 이벤트 데이터 아님). 관리자 팝업(homeHeroPopup)이
-  // 없을 때 홈 히어로의 기본 내용으로 씁니다. 사진/썸네일 없이 텍스트만.
-  // titleSub/titleMain은 브랜드/고유 메뉴명 취급이라 다른 카드
-  // 브랜드명(후루룩찹찹/만권화밥/밥심)과 동일하게 언어와 무관하게 항상
-  // 한국어 원문 고정(번역하지 않음). eyebrow와 설명 한 줄만 UI_TEXT의
-  // homeHeroMenuLabel/homeHeroMenuDesc를 language별로 조회해서 씁니다.
+  // 2026-12-29 지시 — 기존 신메뉴 홍보(고추장버터/화산불백, 후루룩찹찹
+  // 이동)를 자취방 문의(방 구하기) 홍보로 교체합니다. 관리자 팝업
+  // (homeHeroPopup)이 없을 때 홈 히어로의 기본 내용으로 씁니다.
+  // 사진/썸네일 없이 텍스트만. titleSub/titleMain은 기존 관례대로
+  // 언어와 무관하게 항상 한국어 원문 고정(번역하지 않음). eyebrow와
+  // 설명 한 줄만 UI_TEXT의 homeHeroMenuLabel/homeHeroMenuDesc를
+  // language별로 조회해서 씁니다. CTA는 #roomInfoSection의 문자 연결
+  // (sms:01021716006)과 같은 번호로 바로 연결합니다.
   var HERO_MENU_PROMO = {
-    titleSub: "고추장버터",
-    titleMain: "화산불백"
+    titleSub: "자취방·원룸",
+    titleMain: "방 구하기"
   };
 
   // 화산불백 ↔ 설문조사 자동 전환(2026-09 지시서) — 관리자 팝업이 없고
@@ -1387,10 +1387,10 @@
     }
     // 홈 메인 히어로 영역의 CTA — 관리자 팝업에 linkUrl이 있으면 그
     // 링크(기본 <a href> 동작), 관리자 팝업은 있지만 링크가 없으면 기존
-    // 전체 팝업(showActive) 재사용. 관리자 팝업이 없어 신메뉴 홍보(고추장
-    // 버터 화산불백)를 보여주는 기본 상태에서는, 그 팝업(js/hometown-
-    // popup.js)의 "메뉴 확인" 버튼과 같은 기존 이동 함수(goToStore)를
-    // 그대로 재사용해 후루룩찹찹 매장으로 이동합니다(새 링크 없음).
+    // 전체 팝업(showActive) 재사용. 관리자 팝업이 없어 자취방 문의
+    // 홍보(방 구하기)를 보여주는 기본 상태에서는, #roomInfoSection의
+    // 문자 연결과 같은 번호(010-2171-6006)로 바로 연결합니다(2026-12-29
+    // 지시 — 기존 후루룩찹찹 이동에서 교체).
     if (els.homeHeroCta) {
       els.homeHeroCta.addEventListener("click", function (e) {
         if (homeHeroPopup && homeHeroPopup.linkUrl) return;
@@ -1399,13 +1399,13 @@
           if (window.SitePopup && typeof window.SitePopup.showActive === "function") window.SitePopup.showActive();
         } else if (heroSlideIndex === 1 && window.WeekendSurvey && typeof window.WeekendSurvey.openFromBanner === "function") {
           window.WeekendSurvey.openFromBanner();
-        } else if (typeof window.goToStore === "function") {
-          window.goToStore("hururuk");
+        } else {
+          window.location.href = "sms:01021716006";
         }
       });
     }
     // 설문 슬라이드일 때는 버튼뿐 아니라 히어로 영역 전체를 눌러도 설문이
-    // 열립니다(지시서 3번 "버튼 또는 Hero 영역을 클릭하면"). 화산불백
+    // 열립니다(지시서 3번 "버튼 또는 Hero 영역을 클릭하면"). 자취방 문의
     // 슬라이드에서는 기존처럼 CTA 버튼에서만 동작(위 리스너가 그대로 처리).
     if (els.homeHeroCopy) {
       els.homeHeroCopy.addEventListener("click", function (e) {

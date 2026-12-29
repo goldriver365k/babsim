@@ -3272,6 +3272,58 @@ body[data-bapsim-view="breakfast"] .breakfast-area{background:none;border:0;padd
      보이는 화면이며, 매장(밥심 등)을 고르거나 커뮤니티로 이동하면
      숨겨집니다(main 이하 / #communityRoot와 서로 배타적). -->
 <section class="home-view" id="homeView">
+  <!-- ===================== 자취방(룸) 문의 안내 — 고정 영역(2026-12-29
+       지시로 팝업에서 홈 화면 상단 고정 카드로 전환) ===================== -->
+  <style>
+  .room-info-card{margin:0 0 16px;padding:24px 20px;background:linear-gradient(180deg,#EAF3FB 0%,#D3E8F7 100%);border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.04);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans",system-ui,sans-serif}
+  .room-info-eyebrow{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:2px;color:#2D7D99;text-transform:uppercase}
+  .room-info-title{margin:0 0 16px;font-size:28px;font-weight:900;letter-spacing:-1px;color:#15202B;line-height:1.1}
+  .room-info-list{margin:0 0 18px;padding-top:12px;border-top:1px solid rgba(21,32,43,.15)}
+  .room-info-list p{margin:0;padding:9px 0;font-size:17px;font-weight:700;line-height:1.3;color:#15202B}
+  .room-info-phone-wrap{padding-top:16px;border-top:1px solid rgba(21,32,43,.15)}
+  .room-info-phone-label{margin:0 0 8px;font-size:14px;font-weight:700;color:#2D7D99}
+  .room-info-phone-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .room-info-phone{font-size:26px;font-weight:900;letter-spacing:-1px;color:#15202B;text-decoration:none;white-space:nowrap}
+  .room-info-qr{width:64px;height:64px;flex-shrink:0;border-radius:8px;background:#fff;padding:4px}
+  .room-info-agent{margin:4px 0 0;font-size:11px;font-weight:600;color:#55707F}
+  .room-info-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:13px 16px;border:1px solid rgba(45,125,153,.4);border-radius:999px;color:#2D7D99;text-decoration:none;font-size:15px;font-weight:700}
+  .room-info-cta svg{width:18px;height:18px;flex-shrink:0}
+  .room-info-cta-right{display:flex;align-items:center;gap:8px}
+  .room-info-cta-right em{font-style:normal;font-size:16px}
+  .room-info-license{display:block;margin:18px auto 0;max-width:200px;width:100%;height:auto;opacity:.9}
+  .room-info-ceo{margin:3px 0 0;text-align:center;font-size:7px;color:rgba(21,32,43,.55)}
+  </style>
+  <section class="room-info-card" id="roomInfoSection">
+    <p class="room-info-eyebrow">HOUSING</p>
+    <h2 class="room-info-title">Room Inquiry</h2>
+    <div class="room-info-list">
+      <p lang="ko">방 문의</p>
+      <p lang="en">Room &amp; Studio Rental Inquiry</p>
+      <p lang="zh">房间及单间公寓租赁咨询</p>
+      <p lang="vi">Tư vấn thuê phòng trọ và căn hộ studio</p>
+      <p lang="bn">রুম ও স্টুডিও ভাড়া সংক্রান্ত তথ্য</p>
+      <p lang="mn">Өрөө болон студи байр түрээслэх талаар лавлах</p>
+    </div>
+    <div class="room-info-phone-wrap">
+      <p class="room-info-phone-label">Call / Text</p>
+      <div class="room-info-phone-row">
+        <a class="room-info-phone" href="sms:01021716006">010-2171-6006</a>
+        <img class="room-info-qr" src="images/room-qr.png" alt="전화 걸기 QR 코드">
+      </div>
+      <p class="room-info-agent">Licensed Real Estate Agent 박재희</p>
+      <a class="room-info-cta" href="sms:01021716006">
+        <span>For room &amp; studio inquiries</span>
+        <span class="room-info-cta-right">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <em>&rarr;</em>
+        </span>
+      </a>
+      <img class="room-info-license" src="images/room-license.jpg" alt="등록번호 26350-2026-00011호 LCT 해운대부동산">
+      <p class="room-info-ceo">대표 배정효</p>
+    </div>
+  </section>
+  <!-- ===================== 자취방(룸) 문의 안내 고정 영역 끝 ===================== -->
+
   <div class="home-hero-copy" id="homeHeroCopy">
     <p class="home-hero-eyebrow" id="homeHeroEyebrow">CAMPUS LIFE</p>
     <h2 class="home-headline" id="homeHeadline">오늘,<br>인제대에서<br>무엇을 찾으세요?</h2>
@@ -3759,20 +3811,21 @@ const UI_TEXT = {
   // 팝업 종류와 무관하게 쓰는 범용 라벨(새 필드 없이 기존 sitePopups
   // title/linkUrl만 재사용).
   homeHeroCta: { ko: "자세히 보기", en: "View details", zh: "查看详情", vi: "Xem chi tiết", mn: "Дэлгэрэнгүй үзэх", bn: "বিস্তারিত দেখুন", my: "အသေးစိတ်ကြည့်ရန်" },
-  // 홈 히어로의 신메뉴 홍보 — "고추장버터 화산불백"은 브랜드/고유 메뉴명
-  // 취급이라 언어와 무관하게 항상 한국어 원문 그대로 표시합니다(번역
-  // 대상 아님 — js/app.js의 HERO_MENU_PROMO.titleSub/titleMain에 고정
-  // 문자열로 둡니다). eyebrow와 메뉴 설명 한 줄만 7개 언어로 표시.
-  homeHeroMenuLabel: { ko: "신메뉴", en: "NEW MENU", zh: "新菜品", vi: "Món mới", mn: "Шинэ хоол", bn: "নতুন মেনু", my: "မီနူးအသစ်" },
-  // 외국인 학생에게 메뉴 의미를 설명하는 한 줄(메뉴명 자체가 아님).
+  // 홈 히어로의 자취방 문의 홍보(2026-12-29 지시 — 기존 신메뉴 홍보
+  // 교체) — "자취방·원룸 방 구하기"는 다른 카드 브랜드명과 같은 관례로
+  // 언어와 무관하게 항상 한국어 원문 그대로 표시합니다(번역 대상 아님
+  // — js/app.js의 HERO_MENU_PROMO.titleSub/titleMain에 고정 문자열로
+  // 둡니다). eyebrow와 설명 한 줄만 7개 언어로 표시.
+  homeHeroMenuLabel: { ko: "주거 안내", en: "HOUSING", zh: "住房", vi: "Nhà ở", mn: "Орон сууц", bn: "আবাসন", my: "အိမ်ရာ" },
+  // 전화/문자 한 통으로 바로 연결된다는 의미의 한 줄(메뉴명 자체가 아님).
   homeHeroMenuDesc: {
-    ko: "매콤한 고추장 버터 돼지불백",
-    en: "Gochujang Butter Volcano Pork",
-    zh: "韩式辣酱黄油火山烤猪肉",
-    vi: "Thịt heo núi lửa bơ Gochujang",
-    mn: "Гочүжан цөцгийн тостой галт уулын гахайн мах",
-    bn: "গোচুজাং বাটার ভলকানো পর্ক",
-    my: "Gochujang Butter Volcano Pork"
+    ko: "전화 한 통으로 빠른 상담",
+    en: "Quick inquiry with one call",
+    zh: "一通电话快速咨询",
+    vi: "Tư vấn nhanh chỉ với một cuộc gọi",
+    mn: "Нэг дуудлагаар хурдан зөвлөгөө",
+    bn: "এক কলেই দ্রুত পরামর্শ",
+    my: "ဖုန်းခေါ်တစ်ကြိမ်ဖြင့် မြန်မြန်ဆွေးနွေးပါ"
   },
   // 세부페이지 디자인 통일(비용 최소화) — 헤더의 "← HOME" 링크 라벨.
   detailHomeLink: { ko: "홈", en: "HOME", zh: "首页", vi: "Trang chủ", mn: "Нүүр", bn: "হোম", my: "ပင်မစာမျက်နှာ" },
@@ -11159,6 +11212,14 @@ var SitePopup = (function () {
      바꾸고 store 이동 대상도 "bapsim"으로 바꿨습니다(영상 자체에
      날짜·장소·시간이 이미 들어있어 그대로 보이고, 짧은 설명 한 줄만
      번역).
+   - 2026-12-29 지시 — 같은 안내를 한국어/영어 두 언어로 각각 만든 새
+     영상 2개(images/bapsim/breakfast-2027-ko.mp4,
+     images/bapsim/breakfast-2027-en.mp4, 웹 재생에 맞춰 폭 640px·
+     오디오 제거로 재인코딩)를 받아, 기존 단일 영상(breakfast-return-
+     jan4.mp4, 삭제)을 대체합니다. currentLang()이 "ko"면 한국어
+     영상을, 그 외에는 영어 영상을 보여줍니다(렌더링 시점에 한 번만
+     선택 — 팝업이 떠 있는 동안 언어를 바꾸는 경우는 고려하지 않음,
+     기존 다른 다국어 팝업과 동일한 전제).
    - 일반 관리자 팝업(SitePopup) → 이 팝업 → 천원의 아침밥 평가 팝업 순서로
      app.js가 순차 호출해 동시에 겹치지 않습니다(app.js의 체인에서 호출되는
      한 단계만 이 파일이 담당).
@@ -11250,17 +11311,19 @@ var HometownPopup = (function () {
     closeBtn.addEventListener("click", closeNow);
     modal.appendChild(closeBtn);
 
-    // 천원의 아침밥 재개 홍보 영상(2026-12-27 지시) — ①영상 ②매장 배지
-    // ③메뉴명 ④짧은 설명 순서. 영상 자체에 "2027년 1월 4일"/"모인관 1층
-    // 밥심"/"8시부터 9시 30분까지" 문구가 이미 들어있어 그대로 보이고,
-    // 매장 배지(영문 고정)와 짧은 설명만 번역해 아래에 덧붙입니다.
-    // 메뉴명은 다른 브랜드/메뉴명과 같이 언어와 무관하게 원문(한국어)
-    // 그대로 고정합니다.
+    // 천원의 아침밥 재개 홍보 영상(2026-12-27 지시, 2026-12-29 지시로
+    // 한국어/영어 2개 영상으로 교체) — ①영상 ②매장 배지 ③메뉴명 ④짧은
+    // 설명 순서. 영상 자체에 날짜/문구가 이미 들어있어(언어별로 다른
+    // 영상) 그대로 보이고, 매장 배지(영문 고정)와 짧은 설명만 번역해
+    // 아래에 덧붙입니다. 메뉴명은 다른 브랜드/메뉴명과 같이 언어와
+    // 무관하게 원문(한국어) 그대로 고정합니다.
     var poster = el("div", "hometown-popup-poster");
 
     var video = document.createElement("video");
     video.className = "hometown-popup-image";
-    video.src = "images/bapsim/breakfast-return-jan4.mp4";
+    video.src = currentLang() === "ko"
+      ? "images/bapsim/breakfast-2027-ko.mp4"
+      : "images/bapsim/breakfast-2027-en.mp4";
     video.autoplay = true;
     video.muted = true;
     video.loop = true;
@@ -12771,17 +12834,17 @@ var WeekendSurvey = (function () {
   // 팝업 데이터(title/linkUrl).
   var homeHeroPopup;
 
-  // 현재 실제 진행 중인 신메뉴 홍보 — js/hometown-popup.js가 이미 쓰고
-  // 있는 것과 같은 내용(고추장버터/화산불백, 후루룩찹찹 이동)을 그대로
-  // 재사용합니다(새 이벤트 데이터 아님). 관리자 팝업(homeHeroPopup)이
-  // 없을 때 홈 히어로의 기본 내용으로 씁니다. 사진/썸네일 없이 텍스트만.
-  // titleSub/titleMain은 브랜드/고유 메뉴명 취급이라 다른 카드
-  // 브랜드명(후루룩찹찹/만권화밥/밥심)과 동일하게 언어와 무관하게 항상
-  // 한국어 원문 고정(번역하지 않음). eyebrow와 설명 한 줄만 UI_TEXT의
-  // homeHeroMenuLabel/homeHeroMenuDesc를 language별로 조회해서 씁니다.
+  // 2026-12-29 지시 — 기존 신메뉴 홍보(고추장버터/화산불백, 후루룩찹찹
+  // 이동)를 자취방 문의(방 구하기) 홍보로 교체합니다. 관리자 팝업
+  // (homeHeroPopup)이 없을 때 홈 히어로의 기본 내용으로 씁니다.
+  // 사진/썸네일 없이 텍스트만. titleSub/titleMain은 기존 관례대로
+  // 언어와 무관하게 항상 한국어 원문 고정(번역하지 않음). eyebrow와
+  // 설명 한 줄만 UI_TEXT의 homeHeroMenuLabel/homeHeroMenuDesc를
+  // language별로 조회해서 씁니다. CTA는 #roomInfoSection의 문자 연결
+  // (sms:01021716006)과 같은 번호로 바로 연결합니다.
   var HERO_MENU_PROMO = {
-    titleSub: "고추장버터",
-    titleMain: "화산불백"
+    titleSub: "자취방·원룸",
+    titleMain: "방 구하기"
   };
 
   // 화산불백 ↔ 설문조사 자동 전환(2026-09 지시서) — 관리자 팝업이 없고
@@ -13709,10 +13772,10 @@ var WeekendSurvey = (function () {
     }
     // 홈 메인 히어로 영역의 CTA — 관리자 팝업에 linkUrl이 있으면 그
     // 링크(기본 <a href> 동작), 관리자 팝업은 있지만 링크가 없으면 기존
-    // 전체 팝업(showActive) 재사용. 관리자 팝업이 없어 신메뉴 홍보(고추장
-    // 버터 화산불백)를 보여주는 기본 상태에서는, 그 팝업(js/hometown-
-    // popup.js)의 "메뉴 확인" 버튼과 같은 기존 이동 함수(goToStore)를
-    // 그대로 재사용해 후루룩찹찹 매장으로 이동합니다(새 링크 없음).
+    // 전체 팝업(showActive) 재사용. 관리자 팝업이 없어 자취방 문의
+    // 홍보(방 구하기)를 보여주는 기본 상태에서는, #roomInfoSection의
+    // 문자 연결과 같은 번호(010-2171-6006)로 바로 연결합니다(2026-12-29
+    // 지시 — 기존 후루룩찹찹 이동에서 교체).
     if (els.homeHeroCta) {
       els.homeHeroCta.addEventListener("click", function (e) {
         if (homeHeroPopup && homeHeroPopup.linkUrl) return;
@@ -13721,13 +13784,13 @@ var WeekendSurvey = (function () {
           if (window.SitePopup && typeof window.SitePopup.showActive === "function") window.SitePopup.showActive();
         } else if (heroSlideIndex === 1 && window.WeekendSurvey && typeof window.WeekendSurvey.openFromBanner === "function") {
           window.WeekendSurvey.openFromBanner();
-        } else if (typeof window.goToStore === "function") {
-          window.goToStore("hururuk");
+        } else {
+          window.location.href = "sms:01021716006";
         }
       });
     }
     // 설문 슬라이드일 때는 버튼뿐 아니라 히어로 영역 전체를 눌러도 설문이
-    // 열립니다(지시서 3번 "버튼 또는 Hero 영역을 클릭하면"). 화산불백
+    // 열립니다(지시서 3번 "버튼 또는 Hero 영역을 클릭하면"). 자취방 문의
     // 슬라이드에서는 기존처럼 CTA 버튼에서만 동작(위 리스너가 그대로 처리).
     if (els.homeHeroCopy) {
       els.homeHeroCopy.addEventListener("click", function (e) {
@@ -14012,95 +14075,9 @@ var WeekendSurvey = (function () {
 })();
 </script>
 
-<!-- ===================== 자취방(룸) 문자 안내 팝업 시작 ===================== -->
-<style>
-#room-popup-overlay{position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#EAF3FB 0%,#D3E8F7 100%);display:none;flex-direction:column;padding:28px 22px;box-sizing:border-box;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans",system-ui,sans-serif;overflow:auto}
-#room-popup-overlay.room-popup-show{display:flex}
-#room-popup-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:none;background:transparent;color:#15202B;font-size:28px;line-height:1;cursor:pointer}
-#room-popup-eyebrow{margin:30px 0 10px;font-size:13px;font-weight:800;letter-spacing:2px;color:#2D7D99;text-transform:uppercase}
-#room-popup-title{margin:0 0 22px;font-size:42px;font-weight:900;letter-spacing:-1px;color:#15202B;line-height:1.1}
-#room-popup-list{margin:0 0 26px;padding-top:14px;border-top:1px solid rgba(21,32,43,.15)}
-#room-popup-list p{margin:0;padding:12px 0;font-size:27px;font-weight:700;line-height:1.3;color:#15202B}
-#room-popup-phone-wrap{margin-top:auto;padding-top:18px;border-top:1px solid rgba(21,32,43,.15)}
-#room-popup-phone-label{margin:0 0 10px;font-size:15px;font-weight:700;color:#2D7D99}
-#room-popup-phone-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
-#room-popup-phone{font-size:34px;font-weight:900;letter-spacing:-1px;color:#15202B;text-decoration:none;white-space:nowrap}
-#room-popup-qr{width:76px;height:76px;flex-shrink:0;border-radius:8px;background:#fff;padding:4px}
-#room-popup-agent{margin:4px 0 0;font-size:11px;font-weight:600;color:#55707F}
-#room-popup-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:14px 18px;border:1px solid rgba(45,125,153,.4);border-radius:999px;color:#2D7D99;text-decoration:none;font-size:16px;font-weight:700}
-#room-popup-cta svg{width:20px;height:20px;flex-shrink:0}
-#room-popup-cta-right{display:flex;align-items:center;gap:8px}
-#room-popup-cta-right em{font-style:normal;font-size:18px}
-#room-popup-license{display:block;margin:22px auto 0;max-width:240px;width:100%;height:auto;opacity:.9}
-#room-popup-ceo{margin:3px 0 0;text-align:center;font-size:7px;color:rgba(21,32,43,.55)}
-#room-popup-btns{display:flex;gap:8px;margin-top:18px}
-#room-popup-btns button{flex:1;min-height:50px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
-#room-popup-today{background:transparent;border:1px solid rgba(21,32,43,.2);color:#55707F}
-#room-popup-ok{background:#15202B;border:none;color:#fff}
-</style>
-
-<div id="room-popup-overlay" role="dialog" aria-modal="true" aria-label="자취방 문의">
-  <button id="room-popup-close" type="button" aria-label="닫기 Close">&times;</button>
-  <p id="room-popup-eyebrow">HOUSING</p>
-  <h2 id="room-popup-title">Room Inquiry</h2>
-  <div id="room-popup-list">
-    <p lang="ko">방 문의</p>
-    <p lang="en">Room &amp; Studio Rental Inquiry</p>
-    <p lang="zh">房间及单间公寓租赁咨询</p>
-    <p lang="vi">Tư vấn thuê phòng trọ và căn hộ studio</p>
-    <p lang="bn">রুম ও স্টুডিও ভাড়া সংক্রান্ত তথ্য</p>
-    <p lang="mn">Өрөө болон студи байр түрээслэх талаар лавлах</p>
-  </div>
-  <div id="room-popup-phone-wrap">
-    <p id="room-popup-phone-label">Call / Text</p>
-    <div id="room-popup-phone-row">
-      <a id="room-popup-phone" href="sms:01021716006">010-2171-6006</a>
-      <img id="room-popup-qr" src="images/room-qr.png" alt="전화 걸기 QR 코드">
-    </div>
-    <p id="room-popup-agent">Licensed Real Estate Agent 박재희</p>
-    <a id="room-popup-cta" href="sms:01021716006">
-      <span>For room &amp; studio inquiries</span>
-      <span id="room-popup-cta-right">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <em>&rarr;</em>
-      </span>
-    </a>
-    <img id="room-popup-license" src="images/room-license.jpg" alt="등록번호 26350-2026-00011호 LCT 해운대부동산">
-    <p id="room-popup-ceo">대표 배정효</p>
-  </div>
-  <div id="room-popup-btns">
-    <button id="room-popup-today" type="button">오늘 하루 보지 않기</button>
-    <button id="room-popup-ok" type="button">닫기</button>
-  </div>
-</div>
-
-<script>
-(function(){
-  var KEY = "room_text_popup_hide_until";
-  var shown = false; // window.__showRoomPopup이 두 번 불려도 중복 바인딩되지 않도록
-  window.__showRoomPopup = function(){
-    if (shown) return;
-    shown = true;
-    var d = new Date(), today = d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
-    try { if (localStorage.getItem(KEY) === today) { return; } } catch(e) {}
-    var o = document.getElementById("room-popup-overlay");
-    function close(){ o.classList.remove("room-popup-show"); }
-    document.getElementById("room-popup-ok").onclick = close;
-    document.getElementById("room-popup-close").onclick = close;
-    document.getElementById("room-popup-today").onclick = function(){
-      try { localStorage.setItem(KEY, today); } catch(e) {}
-      close();
-    };
-    o.classList.add("room-popup-show");
-    document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
-  };
-  // 2026-12-27 지시 — 아침밥 긴급공지 팝업 삭제로 체인의 맨 앞 단계가
-  // 비어, 이 팝업이 직접 자기 자신을 띄웁니다(기존에는 긴급공지
-  // 팝업이 닫힐 때 이 함수를 호출해 줬습니다).
-  window.__showRoomPopup();
-})();
-</script>
-<!-- ===================== 자취방(룸) 문자 안내 팝업 끝 ===================== -->
+<!-- 자취방(룸) 문의 팝업은 2026-12-29 지시로 삭제되었습니다 — 같은
+     내용이 이제 #homeView 상단의 #roomInfoSection 고정 카드로
+     보입니다. -->
 
 </body>
 </html>

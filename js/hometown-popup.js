@@ -40,6 +40,14 @@
      바꾸고 store 이동 대상도 "bapsim"으로 바꿨습니다(영상 자체에
      날짜·장소·시간이 이미 들어있어 그대로 보이고, 짧은 설명 한 줄만
      번역).
+   - 2026-12-29 지시 — 같은 안내를 한국어/영어 두 언어로 각각 만든 새
+     영상 2개(images/bapsim/breakfast-2027-ko.mp4,
+     images/bapsim/breakfast-2027-en.mp4, 웹 재생에 맞춰 폭 640px·
+     오디오 제거로 재인코딩)를 받아, 기존 단일 영상(breakfast-return-
+     jan4.mp4, 삭제)을 대체합니다. currentLang()이 "ko"면 한국어
+     영상을, 그 외에는 영어 영상을 보여줍니다(렌더링 시점에 한 번만
+     선택 — 팝업이 떠 있는 동안 언어를 바꾸는 경우는 고려하지 않음,
+     기존 다른 다국어 팝업과 동일한 전제).
    - 일반 관리자 팝업(SitePopup) → 이 팝업 → 천원의 아침밥 평가 팝업 순서로
      app.js가 순차 호출해 동시에 겹치지 않습니다(app.js의 체인에서 호출되는
      한 단계만 이 파일이 담당).
@@ -131,17 +139,19 @@ var HometownPopup = (function () {
     closeBtn.addEventListener("click", closeNow);
     modal.appendChild(closeBtn);
 
-    // 천원의 아침밥 재개 홍보 영상(2026-12-27 지시) — ①영상 ②매장 배지
-    // ③메뉴명 ④짧은 설명 순서. 영상 자체에 "2027년 1월 4일"/"모인관 1층
-    // 밥심"/"8시부터 9시 30분까지" 문구가 이미 들어있어 그대로 보이고,
-    // 매장 배지(영문 고정)와 짧은 설명만 번역해 아래에 덧붙입니다.
-    // 메뉴명은 다른 브랜드/메뉴명과 같이 언어와 무관하게 원문(한국어)
-    // 그대로 고정합니다.
+    // 천원의 아침밥 재개 홍보 영상(2026-12-27 지시, 2026-12-29 지시로
+    // 한국어/영어 2개 영상으로 교체) — ①영상 ②매장 배지 ③메뉴명 ④짧은
+    // 설명 순서. 영상 자체에 날짜/문구가 이미 들어있어(언어별로 다른
+    // 영상) 그대로 보이고, 매장 배지(영문 고정)와 짧은 설명만 번역해
+    // 아래에 덧붙입니다. 메뉴명은 다른 브랜드/메뉴명과 같이 언어와
+    // 무관하게 원문(한국어) 그대로 고정합니다.
     var poster = el("div", "hometown-popup-poster");
 
     var video = document.createElement("video");
     video.className = "hometown-popup-image";
-    video.src = "images/bapsim/breakfast-return-jan4.mp4";
+    video.src = currentLang() === "ko"
+      ? "images/bapsim/breakfast-2027-ko.mp4"
+      : "images/bapsim/breakfast-2027-en.mp4";
     video.autoplay = true;
     video.muted = true;
     video.loop = true;

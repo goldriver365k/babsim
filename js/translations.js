@@ -93,20 +93,21 @@ const UI_TEXT = {
   // 팝업 종류와 무관하게 쓰는 범용 라벨(새 필드 없이 기존 sitePopups
   // title/linkUrl만 재사용).
   homeHeroCta: { ko: "자세히 보기", en: "View details", zh: "查看详情", vi: "Xem chi tiết", mn: "Дэлгэрэнгүй үзэх", bn: "বিস্তারিত দেখুন", my: "အသေးစိတ်ကြည့်ရန်" },
-  // 홈 히어로의 신메뉴 홍보 — "고추장버터 화산불백"은 브랜드/고유 메뉴명
-  // 취급이라 언어와 무관하게 항상 한국어 원문 그대로 표시합니다(번역
-  // 대상 아님 — js/app.js의 HERO_MENU_PROMO.titleSub/titleMain에 고정
-  // 문자열로 둡니다). eyebrow와 메뉴 설명 한 줄만 7개 언어로 표시.
-  homeHeroMenuLabel: { ko: "신메뉴", en: "NEW MENU", zh: "新菜品", vi: "Món mới", mn: "Шинэ хоол", bn: "নতুন মেনু", my: "မီနူးအသစ်" },
-  // 외국인 학생에게 메뉴 의미를 설명하는 한 줄(메뉴명 자체가 아님).
+  // 홈 히어로의 자취방 문의 홍보(2026-12-29 지시 — 기존 신메뉴 홍보
+  // 교체) — "자취방·원룸 방 구하기"는 다른 카드 브랜드명과 같은 관례로
+  // 언어와 무관하게 항상 한국어 원문 그대로 표시합니다(번역 대상 아님
+  // — js/app.js의 HERO_MENU_PROMO.titleSub/titleMain에 고정 문자열로
+  // 둡니다). eyebrow와 설명 한 줄만 7개 언어로 표시.
+  homeHeroMenuLabel: { ko: "주거 안내", en: "HOUSING", zh: "住房", vi: "Nhà ở", mn: "Орон сууц", bn: "আবাসন", my: "အိမ်ရာ" },
+  // 전화/문자 한 통으로 바로 연결된다는 의미의 한 줄(메뉴명 자체가 아님).
   homeHeroMenuDesc: {
-    ko: "매콤한 고추장 버터 돼지불백",
-    en: "Gochujang Butter Volcano Pork",
-    zh: "韩式辣酱黄油火山烤猪肉",
-    vi: "Thịt heo núi lửa bơ Gochujang",
-    mn: "Гочүжан цөцгийн тостой галт уулын гахайн мах",
-    bn: "গোচুজাং বাটার ভলকানো পর্ক",
-    my: "Gochujang Butter Volcano Pork"
+    ko: "전화 한 통으로 빠른 상담",
+    en: "Quick inquiry with one call",
+    zh: "一通电话快速咨询",
+    vi: "Tư vấn nhanh chỉ với một cuộc gọi",
+    mn: "Нэг дуудлагаар хурдан зөвлөгөө",
+    bn: "এক কলেই দ্রুত পরামর্শ",
+    my: "ဖုန်းခေါ်တစ်ကြိမ်ဖြင့် မြန်မြန်ဆွေးနွေးပါ"
   },
   // 세부페이지 디자인 통일(비용 최소화) — 헤더의 "← HOME" 링크 라벨.
   detailHomeLink: { ko: "홈", en: "HOME", zh: "首页", vi: "Trang chủ", mn: "Нүүр", bn: "হোম", my: "ပင်မစာမျက်နှာ" },
